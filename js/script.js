@@ -90,7 +90,83 @@ async function performLogout() {
     localStorage.removeItem('activeUserEmail');
     window.location.href = 'login.html';
 }
+function ensureToastContainer() {
+    let container = document.getElementById('toastContainer');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'toastContainer';
+        container.className = 'toast-container';
+        container.setAttribute('aria-live', 'polite');
+        document.body.appendChild(container);
+    }
+    return container;
+}
 
+function showToast(message, type = 'info') {
+    const container = ensureToastContainer();
+    const toast = document.createElement('div');
+    toast.className = `toast-item toast-${type}`;
+    toast.textContent = message;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 4000);
+}
+
+function ensureLoader(anchorEl, text = 'Загрузка данных...') {
+    if (!anchorEl) return null;
+    let loader = anchorEl.parentElement?.querySelector('.app-loader');
+    if (!loader) {
+        loader = document.createElement('div');
+        loader.className = 'app-loader';
+        loader.innerHTML = `<span class="spinner" aria-hidden="true"></span><span class="loader-text">${text}</span>`;
+        anchorEl.parentElement?.insertBefore(loader, anchorEl);
+    }
+    return loader;
+}
+
+function setLoadingState(loaderEl, isLoading, text = 'Загрузка данных...') {
+    if (!loaderEl) return;
+    const textEl = loaderEl.querySelector('.loader-text');
+    if (textEl) textEl.textContent = text;
+    loaderEl.classList.toggle('active', Boolean(isLoading));
+}
+
+// REST API через Fetch API (GET и POST) с async/await и обработкой ошибок сети
+const REST_BASE_URL = 'https://jsonplaceholder.typicode.com';
+
+async function restApiGet(endpoint = '/posts?_limit=3') {
+    if (!navigator.onLine) {
+        throw new Error('Нет подключения к интернету');
+    }
+    const res = await fetch(`${REST_BASE_URL}${endpoint}`, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' }
+    });
+    if (!res.ok) {
+        throw new Error(`Ошибка сервера (HTTP ${res.status})`);
+    }
+    return await res.json();
+}
+
+async function restApiPost(payload, endpoint = '/posts') {
+    if (!navigator.onLine) {
+        throw new Error('Нет подключения к интернету');
+    }
+    const res = await fetch(`${REST_BASE_URL}${endpoint}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json; charset=UTF-8',
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+        throw new Error(`Ошибка отправки данных (HTTP ${res.status})`);
+    }
+    return await res.json();
+}
 function renderNavigation(isLoggedIn) {
     const nav = document.querySelector('#mobileMenu nav');
     if (!nav) return;
