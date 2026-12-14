@@ -582,7 +582,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         applyAllFilters();
     }
-
+    if (tbody) {
+        const tableLoader = ensureLoader(tbody.closest('.concert-table'), 'Загрузка расписания...');
+        setLoadingState(tableLoader, true, 'Загрузка расписания...');
+        try {
+            await restApiGet('/posts?_limit=2');
+        } catch (err) {
+            showToast(`Сетевое уведомление: ${err.message}`, 'error');
+        } finally {
+            setLoadingState(tableLoader, false);
+        }
+    }
     // --- 2. РЕГИСТРАЦИЯ СО СХЕМОЙ ЗАЛА (register.html) ---
     const registerForm = document.getElementById('registerForm');
     if (registerForm) {
@@ -1278,7 +1288,25 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
     }
-
+    const createConcertForm = document.getElementById('createConcertForm');
+    if (createConcertForm) {
+        const formLoader = ensureLoader(createConcertForm, 'Сохранение концерта...');
+        createConcertForm.addEventListener('submit', async () => {
+            setLoadingState(formLoader, true, 'Отправка данных на сервер...');
+            try {
+                await restApiPost({
+                    city: document.getElementById('concertCityInput')?.value.trim() || '',
+                    date: document.getElementById('concertDateInput')?.value.trim() || '',
+                    price: Number(document.getElementById('concertPriceInput')?.value || 0)
+                });
+                showToast('Концерт сохранён и синхронизирован', 'success');
+            } catch (err) {
+                showToast(`Ошибка сети при отправке: ${err.message}`, 'error');
+            } finally {
+                setLoadingState(formLoader, false);
+            }
+        });
+    }
     // --- 6. ВЫХОД ---
     document.getElementById('logoutBtn')?.addEventListener('click', performLogout);
 });
