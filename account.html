@@ -38,8 +38,8 @@
 
             <div id="adminAccessSection" style="margin-top: 18px; padding: 14px; background: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb;">
                 <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>Активация прав администратора:</strong></p>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <input type="password" id="adminCodeInput" placeholder="Код доступа" style="padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px;">
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                    <input type="password" id="adminCodeInput" class="inline-input" placeholder="Код доступа" style="max-width: 240px;">
                     <button type="button" id="activateAdminBtn" class="btn-primary">Активировать</button>
                 </div>
                 <p id="adminCodeMsg" style="font-size: 0.85rem; margin-top: 6px; color: var(--error-color);"></p>
@@ -48,7 +48,34 @@
             <div id="adminConsoleLinkBox" style="display: none; margin-top: 14px;">
                 <a href="admin-console.html" class="btn-primary">Открыть консоль администратора</a>
             </div>
+            <div id="accountBuySection" style="margin-top: 24px; padding: 18px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <h3>Купить билеты (выбор мест в зале)</h3>
+                    <button type="button" id="toggleAccountBuyBtn" class="btn-primary">Выбрать места</button>
+                </div>
 
+                <div id="accountHallBox" style="display: none; margin-top: 16px;">
+                    <div class="form-group">
+                        <label for="accConcertSelect">Выберите концерт:</label>
+                        <select id="accConcertSelect"></select>
+                    </div>
+
+                    <div id="accHallContainer"></div>
+
+                    <div style="background: #fff; padding: 14px; border-radius: 10px; border: 1px solid #cbd5e1; margin-top: 12px;">
+                        <p>Выбранные места: <strong id="accSelectedList">не выбраны</strong></p>
+                        <div id="accSelectedTags" class="selected-seats-tags"></div>
+                        <p style="margin-top: 8px;">Итого к оплате: <strong id="accTotalPrice">0</strong> ₸</p>
+                    </div>
+
+                    <div id="accBuyError" class="error-message" style="margin-top: 8px;"></div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
+                        <button type="button" id="accPaySeatsBtn" class="btn-primary">Купить выбранные места</button>
+                        <button type="button" id="accReserveSeatsBtn" class="btn-secondary">Забронировать на 15 мин</button>
+                    </div>
+                </div>
+            </div>
             <h3 style="margin-top: 24px;">Мои заказы и билеты</h3>
             <div id="ticketHistory" style="margin-top: 12px; background: #f3f4f6; padding: 14px; border-radius: 8px;">
                 <p style="color: #4b5563;">Загрузка...</p>
@@ -56,7 +83,7 @@
 
             <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
                 <a href="prices.html" class="btn-secondary">Купить ещё билеты</a>
-                <button type="button" id="logoutBtn" class="btn-secondary" style="background: #fee2e2; color: #b91c1c;">Выйти</button>
+                <button type="button" id="logoutBtn" class="btn-secondary btn-danger">Выйти</button>
             </div>
         </div>
     </main>
