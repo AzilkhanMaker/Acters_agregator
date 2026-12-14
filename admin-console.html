@@ -37,7 +37,7 @@
             </form>
 
             <form id="createConcertForm">
-                <h3>Создать концерт и билеты</h3>
+                <h3>Создать концерт и схему зала</h3>
                 <div class="form-group" style="margin-top: 10px;">
                     <label for="concertActorSelect">Артист:</label>
                     <select id="concertActorSelect"></select>
@@ -48,17 +48,61 @@
                 </div>
                 <div class="form-group">
                     <label for="concertDateInput">Дата:</label>
-                    <input type="text" id="concertDateInput" placeholder="25 декабря 2026" required>
+                    <div class="date-picker-field" id="concertDatePickerWrap">
+                        <input type="text" id="concertDateInput" placeholder="25 декабря 2026" required>
+                        <button type="button" class="date-picker-toggle-btn" id="toggleDatePopoverBtn" aria-label="Выбрать дату" title="Выбрать дату">📅</button>
+
+                        <div class="date-popover" id="datePopover">
+                            <div class="date-popover-header">
+                                <span>Выбор даты концерта</span>
+                                <button type="button" class="date-popover-close" id="closeDatePopoverBtn" aria-label="Закрыть">✕</button>
+                            </div>
+                            <input type="date" id="nativeDatePicker">
+                            <div class="date-presets">
+                                <button type="button" class="date-preset-btn" data-offset="0">Сегодня</button>
+                                <button type="button" class="date-preset-btn" data-offset="1">Завтра</button>
+                                <button type="button" class="date-preset-btn" data-offset="7">+7 дней</button>
+                                <button type="button" class="date-preset-btn" data-offset="14">+14 дней</button>
+                            </div>
+                            <div class="date-popover-footer">
+                                <button type="button" class="btn-primary" id="applyDatePopoverBtn" style="min-height: 34px; padding: 6px 12px; font-size: 0.85rem;">Применить</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="concertPriceInput">Цена (₸):</label>
-                    <input type="number" id="concertPriceInput" min="1000" placeholder="15000" required>
+                    <label for="concertPriceInput">Базовая цена билета (₸):</label>
+                    <input type="number" id="concertPriceInput" min="1000" value="15000" required>
                 </div>
-                <div class="form-group">
-                    <label for="concertTicketsCountInput">Количество билетов:</label>
-                    <input type="number" id="concertTicketsCountInput" min="1" max="500" placeholder="50" required>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;">
+                    <div class="form-group">
+                        <label for="hallLayoutSelect">Тип зала:</label>
+                        <select id="hallLayoutSelect">
+                            <option value="standard">Классический зал</option>
+                            <option value="amphitheater">Амфитеатр (веерный)</option>
+                            <option value="club">Зал с центральным проходом</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="hallRowsInput">Количество рядов:</label>
+                        <input type="number" id="hallRowsInput" min="1" max="15" value="4" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hallColsInput">Мест в ряду:</label>
+                        <input type="number" id="hallColsInput" min="2" max="16" value="8" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="concertTicketsCountInput">Всего билетов (мест):</label>
+                        <input type="number" id="concertTicketsCountInput" min="1" max="240" value="32" required>
+                    </div>
                 </div>
-                <button type="submit" class="submit-btn">Создать концерт</button>
+
+                <div class="hall-wrapper">
+                    <div class="hall-stage">Сцена (Предпросмотр зала)</div>
+                    <div id="adminHallPreview" class="hall-rows"></div>
+                </div>
+
+                <button type="submit" class="submit-btn">Создать концерт и места</button>
             </form>
         </div>
     </main>
