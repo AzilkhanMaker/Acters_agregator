@@ -1,13 +1,16 @@
 :root {
-    --bg-color: #eef1f8;
+    --bg-color: #f1f5f9;
     --card-bg: #ffffff;
     --accent-color: #1a56db;
     --accent-hover: #1442a8;
-    --text-color: #111827;
-    --muted-text: #4b5563;
-    --border-color: #d1d5db;
+    --text-color: #0f172a;
+    --muted-text: #475569;
+    --border-color: #cbd5e1;
     --error-color: #dc2626;
     --success-color: #16a34a;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 * {
@@ -16,58 +19,113 @@
     padding: 0;
 }
 
+html {
+    font-size: 16px;
+}
+
 body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-main);
+    font-size: 1rem;
     background: var(--bg-color);
     color: var(--text-color);
-    line-height: 1.5;
+    line-height: 1.55;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    -webkit-font-smoothing: antialiased;
 }
 
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: inherit;
+}
+
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+h4 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* Шапка и бургер */
 .header {
-    position: relative;
-    background: #111827;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #0f172a;
     color: #fff;
-    padding: 14px 20px;
+    padding: 14px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
 }
 
 .brand-title {
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     color: #fff;
     text-decoration: none;
+    letter-spacing: -0.01em;
 }
 
 .burger-btn {
-    background: #1f2937;
+    background: #1e293b;
     color: #fff;
-    border: 1px solid #374151;
+    border: 1px solid #334155;
     border-radius: 8px;
-    padding: 8px 13px;
-    font-size: 1.2rem;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
     line-height: 1;
     cursor: pointer;
+    transition: background 0.15s ease;
 }
 
 .burger-btn:hover {
-    background: #374151;
+    background: #334155;
 }
 
 .mobile-menu {
     display: none;
     position: absolute;
     top: 100%;
-    left: 0;
-    right: 0;
-    background: #111827;
-    border-top: 1px solid #1f2937;
-    z-index: 1000;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    right: 16px;
+    width: 260px;
+    max-width: calc(100vw - 32px);
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    margin-top: 8px;
+    z-index: 1001;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.3);
+    overflow: hidden;
 }
 
 .mobile-menu.active {
@@ -77,36 +135,78 @@ body {
 .mobile-menu nav {
     display: flex;
     flex-direction: column;
-    padding: 10px 20px 16px;
-    gap: 8px;
+    padding: 10px;
+    gap: 6px;
 }
 
-.mobile-menu nav a {
-    color: #f9fafb;
+.mobile-menu nav a,
+.mobile-menu nav button.menu-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    color: #f8fafc;
     text-decoration: none;
-    padding: 10px 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 10px 14px;
     border-radius: 8px;
-    background: #1f2937;
+    background: #1e293b;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
 }
 
 .mobile-menu nav a:hover {
     background: var(--accent-color);
 }
 
+.mobile-menu nav a.active-link {
+    background: var(--accent-color);
+    font-weight: 600;
+}
+
+.mobile-menu nav button.menu-logout-btn {
+    background: rgba(220, 38, 38, 0.18);
+    color: #fca5a5;
+    margin-top: 4px;
+}
+
+.mobile-menu nav button.menu-logout-btn:hover {
+    background: #dc2626;
+    color: #fff;
+}
+
+/* Контейнер и карточки */
 .main-container {
     flex: 1;
     width: 100%;
     max-width: 1000px;
     margin: 0 auto;
-    padding: 24px 16px 40px;
+    padding: 28px 16px 48px;
+}
+
+.card-box,
+.hero-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
 }
 
 .hero-card {
-    background: var(--card-bg);
-    border-radius: 14px;
-    padding: 32px 24px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
     text-align: center;
+    padding: 40px 28px;
+}
+
+.hero-subtitle {
+    margin-top: 12px;
+    color: var(--muted-text);
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .hero-actions {
@@ -114,22 +214,34 @@ body {
     gap: 12px;
     justify-content: center;
     flex-wrap: wrap;
-    margin-top: 20px;
+    margin-top: 24px;
 }
 
+/* Кнопки */
 .btn-primary,
 .btn-secondary,
 .submit-btn,
 .table-btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
     padding: 10px 18px;
     border-radius: 8px;
     border: none;
     font-size: 0.95rem;
     font-weight: 600;
+    line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
-    transition: background 0.15s ease;
+    transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.table-btn {
+    min-height: 36px;
+    padding: 7px 14px;
+    font-size: 0.9rem;
 }
 
 .btn-primary,
@@ -146,19 +258,35 @@ body {
 }
 
 .btn-secondary {
-    background: #e5e7eb;
-    color: #111827;
+    background: #e2e8f0;
+    color: #0f172a;
 }
 
 .btn-secondary:hover {
-    background: #d1d5db;
+    background: #cbd5e1;
 }
 
+.btn-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.btn-danger:hover {
+    background: #fecaca;
+}
+
+/* Формы и поля */
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #1e293b;
 }
 
 .form-group input[type="text"],
@@ -167,26 +295,38 @@ body {
 .form-group input[type="tel"],
 .form-group input[type="number"],
 .form-group input[type="search"],
-.form-group select {
+.form-group select,
+.inline-input {
     width: 100%;
-    padding: 10px 12px;
+    height: 42px;
+    padding: 0 12px;
     border: 1px solid var(--border-color);
     border-radius: 8px;
-    font-size: 1rem;
+    font-size: 0.95rem;
     background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.inline-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.14);
 }
 
 .radio-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-top: 6px;
+    gap: 10px;
+    margin-top: 4px;
 }
 
 .radio-group label {
     display: flex;
     align-items: center;
     gap: 8px;
+    font-weight: 500;
     cursor: pointer;
 }
 
@@ -196,32 +336,45 @@ body {
     min-height: 18px;
 }
 
+/* Таблица концертов */
 .concert-table {
     width: 100%;
     border-collapse: collapse;
     background: var(--card-bg);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     overflow: hidden;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
 }
 
 .concert-table th,
 .concert-table td {
-    padding: 12px 14px;
-    border-bottom: 1px solid #e5e7eb;
+    padding: 13px 16px;
+    border-bottom: 1px solid #e2e8f0;
     text-align: left;
+    font-size: 0.95rem;
 }
 
 .concert-table th {
-    background: #1f2937;
+    background: #1e293b;
     color: #fff;
+    font-weight: 600;
 }
 
+.concert-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.concert-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Модальное окно */
 .modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(15, 23, 42, 0.55);
     align-items: center;
     justify-content: center;
     z-index: 2000;
@@ -234,12 +387,12 @@ body {
 
 .modal-content {
     background: #fff;
-    padding: 26px;
-    border-radius: 12px;
+    padding: 28px;
+    border-radius: var(--radius-lg);
     max-width: 420px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25);
 }
 
 .modal-content h3 {
@@ -247,15 +400,17 @@ body {
 }
 
 .modal-content p {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     color: var(--muted-text);
 }
 
+/* Футер */
 .footer {
     text-align: center;
     padding: 18px;
     background: #fff;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.92rem;
 }
 
 .footer a {
@@ -263,3 +418,285 @@ body {
     text-decoration: none;
     font-weight: 600;
 }
+/* --- ИНТЕРАКТИВНАЯ СХЕМА ЗАЛА --- */
+.hall-wrapper {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 14px;
+    margin: 16px 0;
+    overflow-x: auto;
+}
+
+.hall-stage {
+    width: 72%;
+    max-width: 420px;
+    margin: 0 auto 22px;
+    padding: 8px 16px;
+    text-align: center;
+    background: linear-gradient(180deg, #1e293b 0%, #334155 100%);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 0 0 28px 28px;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+}
+
+.hall-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    font-size: 0.85rem;
+    color: var(--muted-text);
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.legend-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    display: inline-block;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.hall-rows {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: max-content;
+    margin: 0 auto;
+}
+
+.hall-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hall-row-label {
+    width: 54px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted-text);
+    text-align: right;
+    padding-right: 6px;
+    user-select: none;
+}
+
+.hall-seats {
+    display: flex;
+    gap: 6px;
+}
+
+.seat-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    font-size: 0.76rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+
+/* Статусы мест */
+.seat-available,
+.legend-dot.seat-available {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.seat-btn.seat-available:hover {
+    background: #bbf7d0;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(22, 163, 74, 0.2);
+}
+
+.seat-reserved,
+.legend-dot.seat-reserved {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #fcd34d;
+    cursor: not-allowed;
+}
+
+.seat-sold,
+.legend-dot.seat-sold {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+.seat-selected,
+.legend-dot.seat-selected {
+    background: var(--accent-color);
+    color: #fff;
+    border-color: var(--accent-hover);
+    transform: scale(1.06);
+    box-shadow: 0 3px 10px rgba(26, 86, 219, 0.35);
+}
+
+/* Амфитеатр (лёгкое расширение рядов и изгиб) */
+.hall-layout-amphitheater .hall-row:nth-child(odd) .hall-seats {
+    transform: translateY(-1px);
+}
+
+/* Клубный зал с проходом посередине */
+.hall-aisle {
+    width: 18px;
+    display: inline-block;
+}
+
+.selected-seats-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.seat-tag {
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+/* --- ДИНАМИЧНЫЙ ВЫБОР ДАТЫ С КНОПКОЙ С КРАЮ --- */
+.date-picker-field {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.date-picker-field input[type="text"] {
+    flex: 1;
+}
+
+.date-picker-toggle-btn {
+    width: 44px;
+    min-width: 44px;
+    height: 42px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: #f8fafc;
+    color: var(--text-color);
+    font-size: 1.05rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.date-picker-toggle-btn:hover,
+.date-picker-toggle-btn.active {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #fff;
+}
+
+.date-popover {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 950;
+    width: 290px;
+    max-width: 100%;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+}
+
+.date-popover.open {
+    display: block;
+}
+
+.date-popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.date-popover-close {
+    background: transparent;
+    border: none;
+    color: var(--muted-text);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.date-popover-close:hover {
+    background: #f1f5f9;
+    color: var(--text-color);
+}
+
+.date-popover input[type="date"] {
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    background: #fff;
+    margin-bottom: 10px;
+}
+
+.date-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.date-preset-btn {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #1e293b;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.date-preset-btn:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+.date-popover-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}   
