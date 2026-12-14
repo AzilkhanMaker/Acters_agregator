@@ -71,7 +71,7 @@
                     </label>
                 </div>
 
-                <div id="ticketPurchaseSection" style="display: none; border-top: 1px solid #e5e7eb; padding-top: 14px;">
+                <div id="ticketPurchaseSection" style="display: none; border-top: 1px solid #e2e8f0; padding-top: 14px;">
                     <div class="form-group">
                         <label for="concertSelect">Выберите концерт:</label>
                         <select id="concertSelect">
@@ -82,17 +82,8 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Категория билета:</label>
-                        <div class="radio-group">
-                            <label><input type="radio" name="ticketType" value="dance" data-price="12000" checked> Танцпол / Фан-зона — 12 000 ₸</label>
-                            <label><input type="radio" name="ticketType" value="tribune" data-price="16000"> Сидячие места (Трибуны) — 16 000 ₸</label>
-                            <label><input type="radio" name="ticketType" value="vip" data-price="35000"> VIP-ложа + Fast-track — 35 000 ₸</label>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="ticketCount">Количество билетов:</label>
-                        <input type="number" id="ticketCount" value="1" min="1" max="10" style="width: 110px;">
+                        <label>Выберите места на схеме зала:</label>
+                        <div id="regHallContainer"></div>
                     </div>
 
                     <h3 style="margin: 14px 0 10px;">Банковская карта</h3>
@@ -115,10 +106,10 @@
                         </div>
                     </div>
 
-                    <div style="background: #f9fafb; padding: 14px; border-radius: 8px; border: 1px dashed var(--accent-color); margin: 12px 0 16px;">
-                        <p>Категория: <strong id="summaryCategory">Танцпол / Фан-зона</strong></p>
-                        <p>Количество: <strong id="summaryCount">1</strong> шт.</p>
-                        <p style="margin-top: 6px;">Итого: <strong id="summaryTotal">12 000</strong> ₸</p>
+                    <div style="background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px dashed var(--accent-color); margin: 12px 0 16px;">
+                        <p>Выбранные места: <strong id="summaryCategory">не выбраны</strong></p>
+                        <p>Количество: <strong id="summaryCount">0</strong> шт.</p>
+                        <p style="margin-top: 6px;">Итого: <strong id="summaryTotal">0</strong> ₸</p>
                     </div>
                 </div>
 
